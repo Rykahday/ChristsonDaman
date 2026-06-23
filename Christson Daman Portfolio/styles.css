@@ -1,0 +1,370 @@
+/* ============================================================
+   CHRISTSON DAMAN PORTFOLIO — SHARED STYLES
+   Palette: Chinese Black / American Blue / Ube / Cadet/Cool Grey
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap');
+
+/* ── TOKENS ── */
+:root {
+  --black:      #0A1123;
+  --navy:       #3A3E6C;
+  --ube:        #8387C3;
+  --cadet:      #959BB5;
+  --cool:       #8A8CAC;
+  --cream:      #E8E6F0;
+  --white:      #F4F3FA;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  --glow-x: 50%;
+  --glow-y: 50%;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--black);
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ============================================================
+   MORPHING BLOB BACKGROUND
+   ============================================================ */
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.18;
+  will-change: transform, border-radius;
+}
+
+/* Blob 1 — large Ube, top-left */
+.blob-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, #8387C3, #3A3E6C);
+  top: -150px; left: -150px;
+  animation: morph1 18s ease-in-out infinite, drift1 22s ease-in-out infinite;
+}
+
+/* Blob 2 — medium navy, bottom-right */
+.blob-2 {
+  width: 450px; height: 450px;
+  background: radial-gradient(circle, #3A3E6C, #0A1123);
+  bottom: -100px; right: -100px;
+  opacity: 0.22;
+  animation: morph2 14s ease-in-out infinite, drift2 28s ease-in-out infinite;
+}
+
+/* Blob 3 — small cool-grey, center */
+.blob-3 {
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, #8A8CAC, #3A3E6C);
+  top: 40%; left: 45%;
+  opacity: 0.12;
+  animation: morph3 20s ease-in-out infinite, drift3 35s ease-in-out infinite;
+}
+
+@keyframes morph1 {
+  0%,100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  25%      { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  50%      { border-radius: 50% 50% 50% 50%; }
+  75%      { border-radius: 40% 60% 40% 60% / 70% 30% 60% 40%; }
+}
+@keyframes morph2 {
+  0%,100% { border-radius: 40% 60% 70% 30% / 30% 70% 30% 70%; }
+  33%      { border-radius: 70% 30% 40% 60% / 60% 40% 70% 30%; }
+  66%      { border-radius: 50% 50% 30% 70% / 40% 60% 50% 50%; }
+}
+@keyframes morph3 {
+  0%,100% { border-radius: 50% 50% 50% 50%; }
+  40%      { border-radius: 60% 40% 60% 40% / 30% 70% 40% 60%; }
+  80%      { border-radius: 30% 70% 50% 50% / 70% 30% 60% 40%; }
+}
+
+@keyframes drift1 {
+  0%,100% { transform: translate(0, 0); }
+  50%      { transform: translate(60px, 80px); }
+}
+@keyframes drift2 {
+  0%,100% { transform: translate(0, 0); }
+  33%      { transform: translate(-80px, -50px); }
+  66%      { transform: translate(-40px, 60px); }
+}
+@keyframes drift3 {
+  0%,100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-120px, -80px) scale(1.2); }
+}
+
+/* ============================================================
+   AURORA CURSOR GLOW
+   ============================================================ */
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    600px circle at var(--glow-x) var(--glow-y),
+    rgba(131,135,195,0.08) 0%,
+    transparent 70%
+  );
+  transition: background 0.05s ease;
+}
+
+/* ============================================================
+   LAYOUT WRAPPER
+   ============================================================ */
+.page-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 5vw;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(10,17,35,0.7);
+  border-bottom: 1px solid rgba(131,135,195,0.12);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--ube); }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cadet);
+  text-decoration: none;
+  transition: color 0.25s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 1px;
+  background: var(--ube);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--ube); }
+.nav-links a:hover::after,
+.nav-links a.active::after { transform: scaleX(1); }
+
+/* ============================================================
+   CARDS — glow-aware
+   ============================================================ */
+.card {
+  background: rgba(58,62,108,0.15);
+  border: 1px solid rgba(131,135,195,0.14);
+  border-radius: 12px;
+  padding: 2rem;
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    250px circle at var(--card-glow-x, 50%) var(--card-glow-y, 50%),
+    rgba(131,135,195,0.08) 0%,
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.card:hover { border-color: rgba(131,135,195,0.35); }
+.card:hover::before { opacity: 1; }
+
+/* ============================================================
+   SECTION UTILITIES
+   ============================================================ */
+section { padding: 6rem 5vw; }
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ube);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--ube);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--white);
+}
+.section-title em {
+  font-style: italic;
+  color: var(--ube);
+}
+
+/* ============================================================
+   DIVIDER
+   ============================================================ */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(131,135,195,0.3), transparent);
+  margin: 0 5vw;
+  width: calc(100% - 10vw);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--ube);
+  border: none;
+  border-radius: 6px;
+  padding: 0.85rem 1.8rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+}
+.btn-primary:hover {
+  background: var(--cadet);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(131,135,195,0.3);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ube);
+  background: transparent;
+  border: 1px solid rgba(131,135,195,0.4);
+  border-radius: 6px;
+  padding: 0.85rem 1.8rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.25s, color 0.25s, transform 0.2s;
+}
+.btn-outline:hover {
+  border-color: var(--ube);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  padding: 2.5rem 5vw;
+  border-top: 1px solid rgba(131,135,195,0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+footer p {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--cool);
+  letter-spacing: 0.1em;
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .nav-links { gap: 1.5rem; }
+  section { padding: 4rem 6vw; }
+}
+@media (max-width: 560px) {
+  nav { padding: 1rem 5vw; }
+  .nav-links { display: none; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .blob, .reveal { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
