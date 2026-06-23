@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Christson Daman</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 160px 5vw 5rem;
+    }
+
+    /* ── ABOUT LAYOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 5vw;
+      align-items: start;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 860px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── PORTRAIT COLUMN ── */
+    .portrait-column {
+      position: sticky;
+      top: 120px;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(131,135,195,0.2);
+      box-shadow: 0 32px 80px rgba(10,17,35,0.6);
+      background: linear-gradient(135deg, #1a2040 0%, #2a2e5a 50%, #1a2040 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .portrait-monogram {
+      font-family: var(--font-display);
+      font-size: 8rem;
+      font-weight: 300;
+      color: rgba(131,135,195,0.25);
+      line-height: 1;
+    }
+
+    .portrait-meta {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(131,135,195,0.1);
+    }
+    .meta-row:last-child { border-bottom: none; }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cool);
+    }
+    .meta-value {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--cadet);
+      text-align: right;
+    }
+    .meta-value.accent { color: var(--ube); }
+
+    /* ── CONTENT COLUMN ── */
+    .about-content { display: flex; flex-direction: column; gap: 3.5rem; }
+
+    .about-block h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .about-block h3::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(131,135,195,0.3), transparent);
+    }
+
+    .about-block p {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--cool);
+      margin-bottom: 1rem;
+    }
+    .about-block p:last-child { margin-bottom: 0; }
+
+    .about-block p strong {
+      color: var(--cadet);
+      font-weight: 500;
+    }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote {
+      padding: 2rem 2.5rem;
+      border-left: 3px solid var(--ube);
+      background: rgba(131,135,195,0.05);
+      border-radius: 0 10px 10px 0;
+    }
+    .pull-quote p {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white) !important;
+      line-height: 1.6;
+      margin: 0 !important;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--ube);
+      font-style: normal;
+    }
+
+    /* ── VALUES ROW ── */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 560px) {
+      .values-grid { grid-template-columns: 1fr; }
+    }
+
+    .value-item {
+      padding: 1.25rem 1.5rem;
+      background: rgba(58,62,108,0.15);
+      border: 1px solid rgba(131,135,195,0.12);
+      border-radius: 10px;
+      transition: border-color 0.3s;
+    }
+    .value-item:hover { border-color: rgba(131,135,195,0.35); }
+
+    .value-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ube);
+      margin-bottom: 0.4rem;
+    }
+    .value-text {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--cool);
+    }
+
+    /* ── CTA BAR ── */
+    .cta-bar {
+      margin-top: 4rem;
+      padding: 2.5rem;
+      background: rgba(131,135,195,0.07);
+      border: 1px solid rgba(131,135,195,0.18);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .cta-bar-text h4 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .cta-bar-text p {
+      font-size: 0.85rem;
+      color: var(--cool);
+    }
+    .cta-bar-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <nav>
+    <a class="nav-logo" href="index.html"><span>Christson</span>Daman</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="qualifications.html">Qualifications</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- Page Header -->
+    <div class="page-hero">
+      <p class="section-label reveal">The Person Behind the Work</p>
+      <h1 class="section-title reveal" data-delay="80" style="max-width:700px;">
+        More Than an <em>Economist</em>
+      </h1>
+    </div>
+
+    <section style="padding-top: 0;">
+      <div class="about-grid">
+
+        <!-- Portrait + quick facts -->
+        <div class="portrait-column reveal">
+            <div class="portrait-frame">
+          <img src="Photo2.png" alt="Christson Daman" style="width:100%;height:100%;object-fit:cover;object-position:top center;" />
+            <!-- Replace with <img src="photo.jpg" alt="Christson Daman" style="width:100%;height:100%;object-fit:cover;object-position:top center;" /> when a photo is available -->
+            
+          </div>
+          <div class="portrait-meta">
+            <div class="meta-row">
+              <span class="meta-label">Based in</span>
+              <span class="meta-value">Gaborone, Botswana</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Nationality</span>
+              <span class="meta-value">Motswana</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Languages</span>
+              <span class="meta-value">Setswana · English</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Membership</span>
+              <span class="meta-value accent">IIBA®</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Current Role</span>
+              <span class="meta-value">Policy &amp; Research Analyst</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Experience</span>
+              <span class="meta-value accent">17+ Years</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="about-content">
+
+          <div class="about-block reveal" data-delay="100">
+            <h3>Background</h3>
+            <p>
+              Christson Daman is a seasoned economist and statistics professional whose career spans
+              over 17 years across three of Botswana's most consequential public institutions — the
+              <strong>Central Statistics Office</strong>, <strong>Statistics Botswana</strong>, and
+              the <strong>Competition Authority of Botswana</strong>.
+            </p>
+            <p>
+              His work sits at the intersection of rigorous empirical analysis and real-world policy
+              impact. From designing national household surveys that inform government welfare decisions,
+              to investigating anti-competitive practices that protect Botswana's consumers and markets,
+              Christson brings an uncommon breadth of experience to economic analysis.
+            </p>
+          </div>
+
+          <div class="about-block reveal" data-delay="120">
+            <div class="pull-quote">
+              <p>"Evidence-based policymaking isn't a methodology — it's a responsibility."</p>
+              <cite>— Christson Daman</cite>
+            </div>
+          </div>
+
+          <div class="about-block reveal" data-delay="140">
+            <h3>Academic Foundation</h3>
+            <p>
+              Christson holds a <strong>Bachelor of Arts in Social Sciences (Economics &amp; Statistics)</strong>
+              from the University of Botswana, and a <strong>Postgraduate Diploma in Economics for
+              Competition Law</strong> from King's College London — one of the world's leading
+              institutions for competition law scholarship.
+            </p>
+            <p>
+              His academic grounding is continuously deepened through specialised training with the
+              IMF, the African Competition Forum, the American Bar Association, and regional
+              universities across Southern Africa.
+            </p>
+          </div>
+
+          <div class="about-block reveal" data-delay="160">
+            <h3>Approach &amp; Philosophy</h3>
+            <div class="values-grid">
+              <div class="value-item">
+                <div class="value-label">Analytical Rigour</div>
+                <div class="value-text">Every finding is grounded in data. Methods are documented, assumptions are tested, and conclusions are defensible.</div>
+              </div>
+              <div class="value-item">
+                <div class="value-label">Public Good Orientation</div>
+                <div class="value-text">Competition policy and national statistics exist to improve lives. The "who benefits?" question is always the final check.</div>
+              </div>
+              <div class="value-item">
+                <div class="value-label">Continental Vision</div>
+                <div class="value-text">Pan-African collaboration — from LPG studies to roaming charges — reflects a belief that African markets work best together.</div>
+              </div>
+              <div class="value-item">
+                <div class="value-label">Meticulous Detail</div>
+                <div class="value-text">From questionnaire design to case documentation, precision in process produces reliability in outcomes.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-block reveal" data-delay="180">
+            <h3>Beyond Work</h3>
+            <p>
+              Christson is a dedicated family man rooted in Gaborone, where he has built both his
+              career and his community. He approaches professional challenges with the same discipline
+              and care he brings to his personal life — a steady, principled presence in all that he
+              does.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- CTA bar -->
+      <div class="cta-bar reveal" data-delay="100">
+        <div class="cta-bar-text">
+          <h4>Let's work <em style="font-style:italic;color:var(--ube);">together</em></h4>
+          <p>Open to consultancy, research collaboration, and policy engagements.</p>
+        </div>
+        <div class="cta-bar-actions">
+          <a href="qualifications.html" class="btn-outline">View Experience ↗</a>
+          <a href="contact.html" class="btn-primary">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>© 2025 Christson Daman · Gaborone, Botswana</p>
+    <p style="font-family:var(--font-mono);font-size:0.65rem;color:var(--navy);">Economics &amp; Statistics · Competition Authority</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
